@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-payments-indexes
+      author: kuleshov
+      changes:
+        - createIndex:
+            collectionName: payments
+            keys: '{"order_id": 1}'
+            options: '{"name": "idx_payments_order_id"}'
+        - createIndex:
+            collectionName: payments
+            keys: '{"user_id": 1}'
+            options: '{"name": "idx_payments_user_id"}'
+        - createIndex:
+            collectionName: payments
+            keys: '{"status": 1}'
+            options: '{"name": "idx_payments_status"}'
+        - createIndex:
+            collectionName: payments
+            keys: '{"timestamp": -1}'
+            options: '{"name": "idx_payments_timestamp"}'
+        - createIndex:
+            collectionName: payments
+            keys: '{"user_id": 1, "status": 1, "timestamp": -1}'
+            options: '{"name": "idx_payments_user_status_timestamp"}'
+        - createIndex:
+            collectionName: payments
+            keys: '{"status": 1, "timestamp": -1}'
+            options: '{"name": "idx_payments_status_timestamp"}'
