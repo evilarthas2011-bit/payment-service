@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.git/
+.env
+*.log
+Dockerfile
+docker-compose.yml
