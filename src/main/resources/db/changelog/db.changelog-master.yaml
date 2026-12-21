@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: changes/001-create-payments-collection.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/002-create-payments-indexes.yaml
+      relativeToChangelogFile: true

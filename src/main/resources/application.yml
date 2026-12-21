@@ -1,0 +1,70 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: payment-service
+
+  profiles:
+    active: local
+
+  config:
+    import: optional:file:.env[.properties]
+
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.liquibase.LiquibaseAutoConfiguration
+
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/payment_db}
+      database: ${MONGODB_DATABASE:payment_db}
+      auto-index-creation: false
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+      properties:
+        spring.json.add.type.headers: false
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  liquibase:
+    enabled: ${LIQUIBASE_ENABLED:true}
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  kafka:
+    payment-topic: ${KAFKA_PAYMENT_TOPIC:payment-events}
+  external:
+    random-api:
+      url: ${RANDOM_API_URL:https://www.randomnumberapi.com/api/v1.0/random}
+      connect-timeout: 2s
+      read-timeout: 3s
+
+security:
+  jwt:
+    jwk-set-uri: ${JWK_SET_URI:http://localhost:8082/.well-known/jwks.json}
+    secret: ${JWT_SECRET:}
+    issuer: ${JWT_ISSUER:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    org.springframework.kafka: INFO
+    org.springframework.data.mongodb: INFO
